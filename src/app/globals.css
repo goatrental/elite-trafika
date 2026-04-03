@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #0a0a0a;
+  --color-foreground: #ededed;
+  --color-green-brand: #4ade80;
+  --color-green-dark: #166534;
+  --color-gold-brand: #fbbf24;
+  --color-gold-dark: #92400e;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #333 #0a0a0a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0a0a0a;
+  color: #ededed;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Neon glow effects */
+.neon-green {
+  text-shadow: 0 0 10px #4ade80, 0 0 20px #4ade80, 0 0 40px #22c55e;
+}
+
+.neon-gold {
+  text-shadow: 0 0 10px #fbbf24, 0 0 20px #fbbf24, 0 0 40px #f59e0b;
+}
+
+.glow-border-green {
+  box-shadow: 0 0 15px rgba(74, 222, 128, 0.3), inset 0 0 15px rgba(74, 222, 128, 0.05);
+}
+
+.glow-border-gold {
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.3), inset 0 0 15px rgba(251, 191, 36, 0.05);
+}
+
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px rgba(74, 222, 128, 0.4);
+}
+
+/* Gradient overlay for hero */
+.hero-gradient {
+  background: radial-gradient(ellipse at center, rgba(74, 222, 128, 0.08) 0%, transparent 70%);
+}
+
+/* Animated underline */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Category icon pulse */
+@keyframes pulse-glow {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(74, 222, 128, 0.4)); }
+  50% { filter: drop-shadow(0 0 12px rgba(74, 222, 128, 0.8)); }
+}
+
+.icon-pulse:hover {
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
